@@ -1,0 +1,1162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Tejal Pathak | Senior Software Engineer, Salesforce & AI</title>
+  <meta name="description" content="Tejal Pathak, Senior Software Engineer specialising in Salesforce, Agentforce, Data Cloud, and RAG-based AI solutions.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,300..800&family=Literata:opsz,wght@7..72,400;7..72,500;7..72,600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      /* Base: cool mist paper with deep navy ink */
+      --paper: #EEF2F5;
+      --ink: #0F1E2E;
+      --ink-soft: #1C2F44;
+      --muted: #51606F;
+      --rule: #C9D3DD;
+
+      /* Accents, each with a role (see section tones below) */
+      --teal: #1FA59A;
+      --sun: #F4B73A;
+      --coral: #E8594A;
+      --violet: #7C6CF0;
+      --sky: #3F9BE0;
+
+      /* Text on pastel fills and the contact footer */
+      --on-color: #0F1E2E;
+      --contact-bg: #0F1E2E;
+      --contact-text: #EEF2F5;
+      --tag-base: #FFFFFF;
+
+      --display: "Bricolage Grotesque", "Helvetica Neue", Arial, sans-serif;
+      --body: "Literata", Georgia, "Times New Roman", serif;
+      --gutter: clamp(1.25rem, 4vw, 3.5rem);
+      --ease: cubic-bezier(.2, .7, .2, 1);
+    }
+
+    /* Dark theme follows the device setting */
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --paper: #0B1521;
+        --ink: #EEF2F5;
+        --ink-soft: #C9D3DD;
+        --muted: #9AA9B8;
+        --rule: #2C3D50;
+        --contact-bg: #050B12;
+        --tag-base: #E9EEF3;
+      }
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: 5rem; }
+
+    body {
+      margin: 0;
+      background: var(--paper);
+      color: var(--ink);
+      font-family: var(--body);
+      font-size: 1.0625rem;
+      line-height: 1.7;
+      -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
+    }
+
+    a { color: var(--ink); text-underline-offset: 0.2em; text-decoration-thickness: 1px; }
+    :focus-visible { outline: 2px solid var(--sky); outline-offset: 3px; border-radius: 2px; }
+    ::selection { background: var(--sun); color: var(--on-color); }
+
+    .wrap { max-width: 1120px; margin: 0 auto; padding: 0 var(--gutter); }
+
+    /* ---------- Scroll progress line ---------- */
+    .progress {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 3px;
+      z-index: 20;
+      transform-origin: left;
+      transform: scaleX(0);
+      background: linear-gradient(90deg, var(--teal), var(--sun), var(--coral), var(--violet), var(--sky));
+    }
+
+    /* ---------- Top bar ---------- */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      background: color-mix(in srgb, var(--paper) 88%, transparent);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border-bottom: 1px solid transparent;
+      transition: border-color 300ms ease;
+    }
+    .topbar.scrolled { border-bottom-color: var(--rule); }
+    .topbar .wrap {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+      min-height: 4.25rem;
+    }
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.7rem;
+      color: var(--ink);
+      text-decoration: none;
+      font-family: var(--display);
+      font-weight: 600;
+      font-size: 1rem;
+    }
+    .brand .mark {
+      width: 1.75rem;
+      height: 1.75rem;
+      border-radius: 50%;
+      background: conic-gradient(var(--teal) 0 25%, var(--sun) 0 50%, var(--sky) 0 75%, var(--violet) 0);
+      flex-shrink: 0;
+      transition: transform 600ms var(--ease);
+    }
+    .brand:hover .mark { transform: rotate(90deg); }
+    .topbar nav { display: flex; gap: 1.5rem; flex-wrap: wrap; font-family: var(--display); font-size: 0.95rem; font-weight: 500; }
+    .topbar nav a { text-decoration: none; padding-bottom: 2px; background: linear-gradient(var(--sun), var(--sun)) no-repeat 0 100% / 0 3px; transition: background-size 350ms var(--ease); }
+    .topbar nav a:hover { background-size: 100% 3px; }
+
+    /* ---------- Hero ---------- */
+    .hero { position: relative; padding: clamp(3.5rem, 10vw, 7.5rem) 0 clamp(3rem, 6vw, 4.5rem); }
+    .hero h1 {
+      font-family: var(--display);
+      font-weight: 700;
+      font-stretch: 78%;
+      font-size: clamp(3.6rem, 12vw, 11rem);
+      line-height: 0.88;
+      letter-spacing: -0.04em;
+      margin: 0;
+    }
+    .hero h1 .word { display: block; }
+    .hero h1 .ch { display: inline-block; white-space: pre; }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+      gap: 2.5rem clamp(2rem, 5vw, 5rem);
+      align-items: end;
+      margin-top: clamp(2.5rem, 6vw, 4rem);
+    }
+    .role {
+      font-family: var(--display);
+      font-size: clamp(1.4rem, 2.6vw, 1.9rem);
+      font-weight: 500;
+      line-height: 1.25;
+      margin: 0 0 0.9rem;
+      max-width: 24ch;
+    }
+    .hero-intro { margin: 0; color: var(--muted); max-width: 48ch; }
+
+    .hero-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.6rem;
+      margin: 1.75rem 0 0;
+      padding: 0;
+      list-style: none;
+    }
+    .hero-links a {
+      display: inline-block;
+      padding: 0.6rem 1.15rem;
+      border-radius: 999px;
+      font-family: var(--display);
+      font-weight: 500;
+      font-size: 0.98rem;
+      text-decoration: none;
+      color: var(--on-color);
+      border: 1.5px solid transparent;
+      box-shadow: 0 0 0 0 transparent;
+      transition: transform 250ms var(--ease), box-shadow 250ms var(--ease);
+    }
+    .hero-links a:hover { transform: translateY(-3px); box-shadow: 0 10px 22px -12px var(--ink); }
+    .hero-links a.primary { background: var(--teal); }
+    .hero-links a.b { background: var(--coral); }
+    .hero-links a.c { background: var(--violet); }
+
+    /* Geometric accent beside the name */
+    .shapes {
+      position: absolute;
+      top: clamp(1.5rem, 5vw, 3.5rem);
+      right: 0;
+      width: clamp(120px, 24vw, 270px);
+      aspect-ratio: 1;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      grid-template-rows: 1fr 1fr;
+      gap: 6px;
+    }
+    .shapes span {
+      display: block;
+      animation:
+        pop 900ms var(--ease) both,
+        float 9s ease-in-out infinite;
+    }
+    .shapes span:nth-child(1) { background: var(--teal); border-radius: 100% 0 0 0; animation-delay: 150ms, 1.2s; }
+    .shapes span:nth-child(2) { background: var(--sun); border-radius: 50%; animation-delay: 270ms, 1.4s; }
+    .shapes span:nth-child(3) { background: var(--sky); border-radius: 0 0 0 100%; animation-delay: 390ms, 1.6s; }
+    .shapes span:nth-child(4) { background: var(--violet); border-radius: 0 100% 0 0; animation-delay: 510ms, 1.8s; }
+    @keyframes pop {
+      from { opacity: 0; transform: scale(0.6) rotate(-12deg); }
+      to   { opacity: 1; transform: none; }
+    }
+    @keyframes float {
+      0%, 100% { transform: translateY(0) rotate(0deg); }
+      50%      { transform: translateY(-8px) rotate(3deg); }
+    }
+
+    /* Metric cards in the hero */
+    .metrics {
+      grid-column: 1 / -1;
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 1.25rem 0;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+    .metrics li {
+      padding: 1.1rem 1.25rem 0 0;
+      border-top: 4px solid var(--m);
+      transition: transform 300ms var(--ease);
+    }
+    .metrics li:hover { transform: translateY(-4px); }
+    .metrics li:nth-child(1) { --m: var(--teal); }
+    .metrics li:nth-child(2) { --m: var(--sun); }
+    .metrics li:nth-child(3) { --m: var(--sky); }
+    .metrics li:nth-child(4) { --m: var(--coral); }
+    .metrics li:nth-child(even) { padding-left: 1.25rem; }
+    .metric-value {
+      display: block;
+      font-family: var(--display);
+      font-weight: 700;
+      font-stretch: 85%;
+      font-size: clamp(2.2rem, 4.5vw, 3.25rem);
+      line-height: 1;
+      letter-spacing: -0.02em;
+      font-variant-numeric: tabular-nums;
+    }
+    .metric-label { display: block; margin-top: 0.5rem; color: var(--muted); font-size: 0.92rem; line-height: 1.4; }
+
+    /* ---------- Sections ---------- */
+    .section {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 2.6fr);
+      gap: 2rem clamp(2rem, 5vw, 5rem);
+      padding: clamp(3rem, 7vw, 5.5rem) 0;
+      border-top: 1px solid var(--ink);
+    }
+    .section > h2 {
+      font-family: var(--display);
+      font-weight: 600;
+      font-size: 1.05rem;
+      letter-spacing: -0.01em;
+      margin: 0;
+      position: sticky;
+      top: 5.5rem;
+      align-self: start;
+    }
+    .section > h2 span {
+      display: block;
+      width: 2.25rem;
+      height: 4px;
+      border-radius: 2px;
+      background: var(--tone);
+      margin-bottom: 0.85rem;
+    }
+    .section-body { min-width: 0; }
+
+    #about { --tone: var(--teal); }
+    #experience { --tone: var(--coral); }
+    #projects { --tone: var(--violet); }
+    #skills { --tone: var(--sky); }
+    #education { --tone: var(--sun); }
+
+    /* ---------- About ---------- */
+    .about .lead {
+      font-family: var(--display);
+      font-weight: 400;
+      font-stretch: 92%;
+      font-size: clamp(1.4rem, 2.4vw, 1.75rem);
+      line-height: 1.4;
+      margin: 0 0 1.5rem;
+      max-width: 36ch;
+    }
+    .about p { margin: 0 0 1.1rem; max-width: 64ch; }
+    .focus-list {
+      list-style: none;
+      padding: 0;
+      margin: 2.25rem 0 0;
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      border-top: 1px solid var(--rule);
+    }
+    .focus-list li {
+      padding: 0.95rem 1.25rem 0.95rem 0;
+      border-bottom: 1px solid var(--rule);
+      font-family: var(--display);
+      font-weight: 500;
+      font-size: 1.02rem;
+    }
+    .focus-list li::before {
+      content: "";
+      display: inline-block;
+      width: 0.6em;
+      height: 0.6em;
+      margin-right: 0.65rem;
+      border-radius: 50%;
+      background: var(--dot);
+      vertical-align: 0.1em;
+    }
+    .focus-list li:nth-child(5n+1) { --dot: var(--teal); }
+    .focus-list li:nth-child(5n+2) { --dot: var(--sun); }
+    .focus-list li:nth-child(5n+3) { --dot: var(--coral); }
+    .focus-list li:nth-child(5n+4) { --dot: var(--violet); }
+    .focus-list li:nth-child(5n+5) { --dot: var(--sky); }
+    .focus-list li:nth-child(odd) { border-right: 1px solid var(--rule); }
+    .focus-list li:nth-child(even) { padding-left: 1.25rem; }
+
+    /* ---------- Experience ---------- */
+    .job {
+      display: grid;
+      grid-template-columns: minmax(0, 11rem) minmax(0, 1fr);
+      gap: 0.5rem 2rem;
+      padding: 2rem 0;
+      border-top: 1px solid var(--rule);
+    }
+    .job:first-child { border-top: 0; padding-top: 0; }
+    .job-when {
+      font-family: var(--display);
+      font-size: 0.95rem;
+      color: var(--muted);
+      font-variant-numeric: tabular-nums;
+      line-height: 1.4;
+    }
+    .job-when strong { display: block; color: var(--ink); font-weight: 600; font-size: 1.02rem; }
+    .job h3 {
+      font-family: var(--display);
+      font-weight: 600;
+      font-size: 1.4rem;
+      letter-spacing: -0.015em;
+      line-height: 1.2;
+      margin: 0 0 0.25rem;
+    }
+    .company { font-family: var(--display); font-weight: 500; margin: 0 0 0.9rem; color: var(--ink-soft); }
+    .job ul, .project ul { margin: 0; padding-left: 1.1rem; }
+    .job li, .project li { margin-bottom: 0.45rem; max-width: 66ch; }
+    .job li::marker, .project li::marker { color: var(--tone); }
+    .pill {
+      display: inline-block;
+      margin-left: 0.5rem;
+      padding: 0.1rem 0.6rem;
+      border-radius: 999px;
+      background: var(--teal);
+      color: var(--on-color);
+      font-family: var(--display);
+      font-size: 0.75rem;
+      font-weight: 600;
+      vertical-align: 0.15em;
+    }
+
+    /* ---------- Projects ---------- */
+    .project {
+      padding: 2rem 0;
+      border-top: 1px solid var(--rule);
+      display: grid;
+      grid-template-columns: minmax(0, 11rem) minmax(0, 1fr);
+      gap: 0.5rem 2rem;
+    }
+    .project:first-child { border-top: 0; padding-top: 0; }
+    .project h3 {
+      font-family: var(--display);
+      font-weight: 600;
+      font-size: 1.3rem;
+      letter-spacing: -0.015em;
+      line-height: 1.25;
+      margin: 0 0 0.5rem;
+      display: inline;
+      background: linear-gradient(var(--tone), var(--tone)) no-repeat 0 100% / 0 2px;
+      transition: background-size 500ms var(--ease);
+      padding-bottom: 2px;
+    }
+    .project:hover h3 { background-size: 100% 2px; }
+    .project-summary { margin: 0.5rem 0 0.75rem; max-width: 66ch; }
+    .project-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+      margin: 1rem 0 0;
+      padding: 0;
+      list-style: none;
+    }
+    .project-tags li {
+      margin: 0;
+      max-width: none;
+      padding: 0.2rem 0.75rem;
+      border-radius: 999px;
+      background: color-mix(in srgb, var(--t) 30%, var(--tag-base));
+      box-shadow: inset 0 0 0 1px var(--t);
+      font-family: var(--display);
+      font-size: 0.85rem;
+      color: var(--on-color);
+      transition: transform 250ms var(--ease);
+    }
+    .project-tags li:hover { transform: translateY(-2px); }
+    .project-tags li::marker { content: none; }
+    .project-tags li:nth-child(5n+1) { --t: var(--teal); }
+    .project-tags li:nth-child(5n+2) { --t: var(--coral); }
+    .project-tags li:nth-child(5n+3) { --t: var(--violet); }
+    .project-tags li:nth-child(5n+4) { --t: var(--sky); }
+    .project-tags li:nth-child(5n+5) { --t: var(--sun); }
+    .projects-empty { color: var(--muted); margin: 0; }
+    .featured-note {
+      display: inline-block;
+      margin-bottom: 0.6rem;
+      padding: 0.2rem 0.65rem;
+      border-radius: 999px;
+      background: var(--sun);
+      color: var(--on-color);
+      font-family: var(--display);
+      font-size: 0.8rem;
+      font-weight: 600;
+    }
+
+    /* ---------- Skills ---------- */
+    .skill-groups {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 1.75rem clamp(1.5rem, 3vw, 2.5rem);
+    }
+    .skill-groups > div {
+      padding: 1.25rem 0 0;
+      border-top: 4px solid var(--g);
+      border-radius: 2px;
+    }
+    .skill-groups > div:nth-child(1) { --g: var(--coral); }
+    .skill-groups > div:nth-child(2) { --g: var(--violet); }
+    .skill-groups > div:nth-child(3) { --g: var(--teal); }
+    .skill-groups > div:nth-child(4) { --g: var(--sky); }
+    .skill-groups h3 {
+      font-family: var(--display);
+      font-size: 1.05rem;
+      font-weight: 600;
+      margin: 0 0 0.6rem;
+    }
+    .skill-groups p { margin: 0; color: var(--muted); }
+
+    /* ---------- Education & awards ---------- */
+    .edu { display: grid; gap: 0; margin: 0; padding: 0; list-style: none; }
+    .edu li {
+      display: grid;
+      grid-template-columns: minmax(0, 11rem) minmax(0, 1fr);
+      gap: 0.25rem 2rem;
+      padding: 1.5rem 0;
+      border-top: 1px solid var(--rule);
+    }
+    .edu li:first-child { border-top: 0; padding-top: 0; }
+    .edu .when {
+      justify-self: start;
+      align-self: start;
+      padding: 0.2rem 0.7rem;
+      border-radius: 999px;
+      background: var(--tone);
+      color: var(--on-color);
+      font-family: var(--display);
+      font-size: 0.88rem;
+      font-weight: 500;
+      font-variant-numeric: tabular-nums;
+    }
+    .edu h3 { font-family: var(--display); font-size: 1.15rem; font-weight: 600; margin: 0; line-height: 1.3; }
+    .edu p { margin: 0.2rem 0 0; color: var(--muted); }
+
+    .awards {
+      margin-top: 2.5rem;
+      padding-top: 2rem;
+      border-top: 1px solid var(--ink);
+    }
+    .awards h3 { font-family: var(--display); font-size: 1.05rem; font-weight: 600; margin: 0 0 0.9rem; }
+    .awards ul {
+      margin: 0;
+      padding: 0;
+      list-style: none;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.6rem;
+    }
+    .awards li {
+      padding: 0.5rem 1rem;
+      border-radius: 999px;
+      font-family: var(--display);
+      font-weight: 500;
+      color: var(--on-color);
+      transition: transform 250ms var(--ease);
+    }
+    .awards li:hover { transform: translateY(-2px) rotate(-1deg); }
+    .awards li:nth-child(4n+1) { background: var(--sun); }
+    .awards li:nth-child(4n+2) { background: var(--teal); }
+    .awards li:nth-child(4n+3) { background: var(--coral); }
+    .awards li:nth-child(4n+4) { background: var(--sky); }
+
+    /* ---------- Contact ---------- */
+    .contact {
+      background: var(--contact-bg);
+      color: var(--contact-text);
+      padding: clamp(3.5rem, 8vw, 6rem) 0 2rem;
+    }
+    .contact h2 {
+      font-family: var(--display);
+      font-weight: 700;
+      font-stretch: 80%;
+      font-size: clamp(2.6rem, 8vw, 6.5rem);
+      line-height: 0.95;
+      letter-spacing: -0.03em;
+      margin: 0 0 2.25rem;
+      max-width: 15ch;
+    }
+    .contact-details {
+      display: grid;
+      gap: 0.4rem;
+      margin: 0 0 2rem;
+      font-family: var(--display);
+      font-size: 1.1rem;
+    }
+    .contact-details p { margin: 0; color: #A9B6C4; }
+    .contact-details a { color: var(--contact-text); font-weight: 500; text-decoration-color: var(--sun); }
+    .contact-details a:hover { color: var(--sun); }
+    .contact-links { display: flex; flex-wrap: wrap; gap: 0.75rem; }
+    .contact-links a {
+      color: var(--on-color);
+      background: var(--c);
+      padding: 0.85rem 1.35rem;
+      border-radius: 999px;
+      text-decoration: none;
+      font-family: var(--display);
+      font-weight: 500;
+      transition: transform 250ms var(--ease), box-shadow 250ms var(--ease);
+    }
+    .contact-links a:hover { transform: translateY(-3px); box-shadow: 0 12px 24px -14px #000; color: var(--on-color); }
+    .contact-links a:nth-child(1) { --c: var(--coral); }
+    .contact-links a:nth-child(2) { --c: var(--teal); }
+    .contact-links a:nth-child(3) { --c: var(--sky); }
+    .contact-links a:nth-child(4) { --c: var(--violet); }
+    .contact-links a:focus-visible { outline-color: var(--sun); }
+    .colophon {
+      margin-top: 4rem;
+      padding-top: 1.25rem;
+      border-top: 1px solid #2C3D50;
+      font-size: 0.9rem;
+      color: #A9B6C4;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 0.5rem 2rem;
+      font-family: var(--display);
+    }
+
+    /* ---------- Scroll reveals (only when JavaScript is running) ---------- */
+    html.js .reveal {
+      opacity: 0;
+      transform: translateY(20px);
+      transition: opacity 800ms var(--ease), transform 800ms var(--ease);
+      transition-delay: var(--d, 0ms);
+    }
+    html.js .reveal.in { opacity: 1; transform: none; }
+
+    html.js .sec > h2 span { transform: scaleX(0); transform-origin: left; transition: transform 1000ms var(--ease) 150ms; }
+    html.js .sec.in > h2 span { transform: scaleX(1); }
+
+    /* Hero name: letters rise in one after another */
+    html.js .hero h1 .ch { opacity: 0; transform: translateY(0.45em); animation: charIn 900ms var(--ease) forwards; animation-delay: calc(var(--i) * 45ms + 150ms); }
+    @keyframes charIn {
+      to { opacity: 1; transform: none; }
+    }
+
+    /* Credentials: certifications and awards side by side */
+    .creds {
+      margin-top: 2.5rem;
+      padding-top: 2rem;
+      border-top: 1px solid var(--ink);
+      display: grid;
+      grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+      gap: 2rem clamp(2rem, 4vw, 3.5rem);
+    }
+    .creds h3 { font-family: var(--display); font-size: 1.05rem; font-weight: 600; margin: 0 0 0.9rem; }
+    .creds .awards { margin: 0; padding: 0; border: 0; }
+
+    .cert-list { list-style: none; margin: 0; padding: 0; }
+    .cert-list li {
+      display: flex;
+      align-items: center;
+      gap: 0.8rem;
+      padding: 0.8rem 0;
+      border-bottom: 1px solid var(--rule);
+      font-family: var(--display);
+      font-weight: 500;
+      font-size: 1.02rem;
+      transition: transform 250ms var(--ease);
+    }
+    .cert-list li:hover { transform: translateX(6px); }
+    .cert-list li::before {
+      content: "";
+      width: 0.7rem;
+      height: 0.7rem;
+      border-radius: 50%;
+      flex-shrink: 0;
+      background: var(--dot);
+      box-shadow: 0 0 0 4px color-mix(in srgb, var(--dot) 25%, transparent);
+    }
+    .cert-list li:nth-child(4n+1) { --dot: var(--coral); }
+    .cert-list li:nth-child(4n+2) { --dot: var(--sun); }
+    .cert-list li:nth-child(4n+3) { --dot: var(--teal); }
+    .cert-list li:nth-child(4n+4) { --dot: var(--violet); }
+
+    .drive-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.7rem;
+      margin-top: 1.6rem;
+      padding: 0.95rem 1.6rem;
+      border-radius: 999px;
+      background: linear-gradient(120deg, var(--coral), var(--sun));
+      color: var(--on-color);
+      font-family: var(--display);
+      font-weight: 600;
+      font-size: 1rem;
+      text-decoration: none;
+      box-shadow: 0 12px 26px -14px var(--coral);
+      transition: transform 250ms var(--ease), box-shadow 250ms var(--ease);
+    }
+    .drive-btn:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 18px 32px -14px var(--coral);
+      color: var(--on-color);
+    }
+    .drive-btn .pulse {
+      width: 0.65rem;
+      height: 0.65rem;
+      border-radius: 50%;
+      background: var(--on-color);
+      animation: ring 1.8s ease-out infinite;
+    }
+    @keyframes ring {
+      from { box-shadow: 0 0 0 0 color-mix(in srgb, var(--on-color) 55%, transparent); }
+      to   { box-shadow: 0 0 0 10px transparent; }
+    }
+
+    @media (max-width: 760px) {
+      .creds { grid-template-columns: 1fr; }
+    }
+
+    /* ---------- Responsive ---------- */
+    @media (max-width: 900px) {
+      .hero-grid { grid-template-columns: 1fr; }
+      .section { grid-template-columns: 1fr; }
+      .section > h2 { position: static; }
+      .focus-list, .skill-groups { grid-template-columns: 1fr; }
+      .focus-list li:nth-child(odd) { border-right: 0; }
+      .focus-list li:nth-child(even) { padding-left: 0; }
+    }
+    @media (max-width: 600px) {
+      .job, .project, .edu li { grid-template-columns: 1fr; gap: 0.35rem; }
+      .topbar nav { gap: 0.9rem; font-size: 0.88rem; }
+      .brand span:last-child { display: none; }
+      .metrics { grid-template-columns: 1fr; }
+      .metrics li:nth-child(even) { padding-left: 0; }
+      .shapes { display: none; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after {
+        animation: none !important;
+        transition: none !important;
+      }
+      .progress { display: none; }
+    }
+
+    @media print {
+      body { background: #fff; color: #000; }
+      .topbar, .progress, .contact-links, .hero-links, .shapes { display: none; }
+      .contact { background: none; color: #000; }
+      .contact-details a, .contact-details p { color: #000; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="progress" id="progress" aria-hidden="true"></div>
+
+  <header class="topbar" id="topbar">
+    <div class="wrap">
+      <a class="brand" href="#top" aria-label="Tejal Pathak, back to top">
+        <span class="mark" aria-hidden="true"></span>
+        <span>Tejal Pathak</span>
+      </a>
+      <nav aria-label="Sections">
+        <a href="#about">About</a>
+        <a href="#experience">Experience</a>
+        <a href="#projects">Projects</a>
+        <a href="#skills">Skills</a>
+        <a href="#education">Education</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <div class="wrap">
+    <main id="top">
+
+      <section class="hero" aria-labelledby="name">
+        <div class="shapes" aria-hidden="true">
+          <span></span><span></span><span></span><span></span>
+        </div>
+        <h1 id="name">Tejal<br>Pathak</h1>
+
+        <div class="hero-grid">
+          <div>
+            <p class="role">Senior Software Engineer building Salesforce and AI systems that serve the business.</p>
+            <p class="hero-intro">I turn complex business problems into scalable, user-centred solutions across Apex, Lightning Web Components, Agentforce, and Data Cloud.</p>
+            <ul class="hero-links">
+              <li><a class="primary" href="#projects">View projects</a></li>
+              <li><a class="b" href="tel:+919175892303">Call</a></li>
+              <li><a class="c" href="mailto:pathak23tejal@gmail.com">Email</a></li>
+            </ul>
+          </div>
+
+          <ul class="metrics" aria-label="Impact highlights">
+            <li>
+              <span class="metric-value" data-target="40" data-suffix="%">40%</span>
+              <span class="metric-label">Fewer manual processes after automating Salesforce workflows</span>
+            </li>
+            <li>
+              <span class="metric-value" data-target="30" data-suffix="%">30%</span>
+              <span class="metric-label">Better internal communication efficiency with Agentforce chatbots</span>
+            </li>
+            <li>
+              <span class="metric-value" data-target="35" data-suffix="%">35%</span>
+              <span class="metric-label">Higher adoption of CRM Analytics dashboards</span>
+            </li>
+            <li>
+              <span class="metric-value" data-target="25" data-suffix="%">25%</span>
+              <span class="metric-label">Shorter task update turnaround through AI-driven workflows</span>
+            </li>
+          </ul>
+        </div>
+      </section>
+
+      <section id="about" class="section sec about" aria-labelledby="about-h">
+        <h2 id="about-h"><span aria-hidden="true"></span>About</h2>
+        <div class="section-body">
+          <p class="lead">Technology is about solving problems and building things that make a measurable difference.</p>
+          <p>I work in the Salesforce ecosystem, designing and delivering scalable enterprise applications with Apex, LWC, Flows, integrations, CRM Analytics, and Data Cloud. My current focus is AI: Agentforce, Einstein, and retrieval-augmented generation that keeps agent answers accurate and grounded in enterprise data.</p>
+          <p>A strong engineering background and an MBA in Business Analytics let me bridge business goals and technical execution, so the solutions I build are robust in code and useful in practice.</p>
+
+          <ul class="focus-list" aria-label="Core expertise">
+            <li>Salesforce development</li>
+            <li>Agentforce and Einstein AI</li>
+            <li>Data Cloud and RAG</li>
+            <li>Headless 360 and Data 360</li>
+            <li>REST APIs and integrations</li>
+            <li>CRM Analytics</li>
+            <li>Business process automation</li>
+            <li>Enterprise solution design</li>
+          </ul>
+        </div>
+      </section>
+
+      <section id="experience" class="section sec" aria-labelledby="exp-h">
+        <h2 id="exp-h"><span aria-hidden="true"></span>Experience</h2>
+        <div class="section-body">
+
+          <article class="job">
+            <div class="job-when"><strong>Feb 2026 to present</strong>11 months, India</div>
+            <div>
+              <h3>Senior Software Engineer <span class="pill">Current</span></h3>
+              <p class="company">Dentsu Global Services</p>
+              <ul>
+                <li>Designed deterministic AgentScripts that orchestrate agent behaviour through modular instructions, actions, and sub-agents, reducing probabilistic errors in AI execution.</li>
+                <li>Built headless and UI-driven agent architectures with Apex and Lightning Web Components, enabling AI integrations beyond standard Salesforce interfaces.</li>
+                <li>Integrated Data Cloud and external knowledge sources for RAG-based grounding, improving the accuracy and context of agent responses.</li>
+                <li>Designed and optimised Omni-Channel routing and hybrid AI-human workflows, covering escalation, re-routing, and intelligent workload distribution.</li>
+              </ul>
+            </div>
+          </article>
+
+          <article class="job">
+            <div class="job-when"><strong>Oct 2025 to Feb 2026</strong>5 months, India</div>
+            <div>
+              <h3>Software Engineer</h3>
+              <p class="company">Saint-Gobain</p>
+              <ul>
+                <li>Developed AI-powered workflows, automations, and business processes that support the organisation's shift to AI-first digital transformation.</li>
+                <li>Built and customised AI assistants that streamline internal operations, improving task accuracy, reducing manual effort, and speeding up users.</li>
+                <li>Partnered with stakeholders to design scalable AI use cases within Salesforce.</li>
+              </ul>
+            </div>
+          </article>
+
+          <article class="job">
+            <div class="job-when"><strong>Dec 2023 to Sep 2025</strong>1 year 10 months, India</div>
+            <div>
+              <h3>Associate Software Developer</h3>
+              <p class="company">Drizzle IT Services</p>
+              <ul>
+                <li>Led development of Agentforce chatbots, including Einstein Copilot and AI Associate, improving internal communication efficiency by 30% and reducing task update turnaround by 25%.</li>
+                <li>Designed and implemented CRM Analytics dashboards with AI-driven process optimisation, increasing operational efficiency by 20% and enabling real-time decisions.</li>
+              </ul>
+            </div>
+          </article>
+
+          <article class="job">
+            <div class="job-when"><strong>Jul 2023 to Dec 2023</strong>6 months, India</div>
+            <div>
+              <h3>Salesforce Developer Intern</h3>
+              <p class="company">Ailo-IT</p>
+              <ul>
+                <li>Developed and optimised Flows, Apex triggers, and LWCs to automate workflows, cutting manual processes by 40% and lifting user satisfaction by 15%.</li>
+                <li>Engineered API integrations for real-time data synchronisation between Salesforce and external systems, reducing data discrepancies by 40%.</li>
+                <li>Enhanced CRM performance through Aura and LWC components and admin configuration, improving responsiveness by 20%.</li>
+              </ul>
+            </div>
+          </article>
+
+        </div>
+      </section>
+
+      <section id="projects" class="section sec" aria-labelledby="projects-h">
+        <h2 id="projects-h"><span aria-hidden="true"></span>Projects</h2>
+        <div class="section-body">
+          <div id="projects-list">
+            <p class="projects-empty">Loading projects…</p>
+          </div>
+        </div>
+      </section>
+
+      <section id="skills" class="section sec" aria-labelledby="skills-h">
+        <h2 id="skills-h"><span aria-hidden="true"></span>Skills</h2>
+        <div class="section-body">
+          <div class="skill-groups">
+            <div>
+              <h3>Build</h3>
+              <p>Apex, Lightning Web Components, Visualforce, Flows, Aura, REST APIs, system integrations</p>
+            </div>
+            <div>
+              <h3>AI</h3>
+              <p>Agentforce, Einstein AI, AgentScript design, Retrieval-Augmented Generation, hybrid AI-human workflows</p>
+            </div>
+            <div>
+              <h3>Data</h3>
+              <p>Data Cloud, Data 360, CRM Analytics (Tableau CRM), business analytics and reporting</p>
+            </div>
+            <div>
+              <h3>Platform</h3>
+              <p>Salesforce administration, Omni-Channel routing, Headless 360, business process automation, enterprise solution design</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="education" class="section sec" aria-labelledby="edu-h">
+        <h2 id="edu-h"><span aria-hidden="true"></span>Education</h2>
+        <div class="section-body">
+          <ol class="edu">
+            <li>
+              <span class="when">Jun 2023 to Aug 2025</span>
+              <div>
+                <h3>MBA, Business Analytics</h3>
+                <p>DR. D. Y. Patil Vidyapeeth (DPU)</p>
+              </div>
+            </li>
+            <li>
+              <span class="when">Aug 2019 to Jun 2023</span>
+              <div>
+                <h3>Bachelor of Engineering, Computer Engineering</h3>
+                <p>Mumbai Educational Trust, MET League of Colleges</p>
+              </div>
+            </li>
+          </ol>
+
+          <div class="creds">
+            <div>
+              <h3>Certifications</h3>
+              <ul class="cert-list">
+                <li>Salesforce Certified Associate</li>
+                <li>Salesforce Certified AI Associate</li>
+                <li>Salesforce Certified AI Specialist</li>
+                <li>Salesforce Certified Agentforce Specialist</li>
+              </ul>
+              <a class="drive-btn" href="https://drive.google.com/drive/folders/1hC1IEAnLQLFIEaSqIlt8_xoCwRL3-KZR" rel="noopener" target="_blank">
+                <span class="pulse" aria-hidden="true"></span>
+                Click me to view on Google Drive
+              </a>
+            </div>
+
+            <div class="awards">
+              <h3>Awards</h3>
+              <ul>
+                <li>Rising Star Award</li>
+                <li>Best Student Award</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <section id="contact" class="contact" aria-labelledby="contact-h">
+    <div class="wrap">
+      <h2 id="contact-h">Let's build something that makes a difference.</h2>
+      <div class="contact-details">
+        <p>Mobile <a href="tel:+919175892303">+91 91758 92303</a></p>
+        <p>Email <a href="mailto:pathak23tejal@gmail.com">pathak23tejal@gmail.com</a></p>
+      </div>
+      <div class="contact-links">
+        <a href="mailto:pathak23tejal@gmail.com">Email me</a>
+        <a href="tel:+919175892303">Call</a>
+        <a href="https://www.linkedin.com/in/tejalpathak-666b4a324" rel="noopener" target="_blank">LinkedIn</a>
+        <a href="https://github.com/TejalPathak23" rel="noopener" target="_blank">GitHub</a>
+      </div>
+      <div class="colophon">
+        <span>Tejal Pathak · India</span>
+      </div>
+    </div>
+  </section>
+
+  <script>
+    /*
+      PROJECTS: add new projects here. Newest first.
+      Each entry supports:
+        title    (required) project name
+        period   (optional) e.g. "Apr 2026 to Jul 2026"
+        context  (optional) e.g. the organisation or school
+        summary  (optional) one or two sentences
+        points   (optional) list of bullet points
+        tags     (optional) list of skills or tools
+    */
+    const projects = [
+      {
+        title: "AI-Powered Product Specialist",
+        period: "Apr 2026 to Jul 2026",
+        summary: "An AI-powered Product Specialist built with Salesforce Agentforce that gives customers grounded, conversational answers about Cetaphil skincare products through Retrieval-Augmented Generation (RAG).",
+        points: [
+          "Built an end-to-end RAG architecture with Salesforce Data Cloud, a web crawler, search indexes, and knowledge retrieval, delivering citation-backed product recommendations while minimising hallucinations.",
+          "Engineered Agentforce orchestration with specialised sub-agents for product FAQs, usage guidance, regulatory safety, and brand tone, ensuring accurate intent routing and consistent customer experiences.",
+          "Built workflows that retrieve official product information, images, and URLs dynamically, presenting rich product recommendations inside conversational responses.",
+          "Developed custom Apex, Flows, and Lightning components for URL extraction, product card generation, recommendation tracking, and customer lead capture.",
+          "Designed conversation flows for anonymous visitors and personalised recommendations, with CRM integration that follows Salesforce security and governance practices.",
+          "Optimised prompts with few-shot examples, structured agent instructions, and AI design patterns to improve accuracy, consistency, and regulatory compliance.",
+          "Collaborated with cross-functional teams to deliver a production-ready conversational AI solution that makes skincare product discovery simpler."
+        ],
+        tags: ["Agentforce", "Salesforce Data Cloud", "RAG", "Apex", "Flows", "Lightning Web Components"]
+      },
+      {
+        title: "AI-Powered List Views",
+        period: "Dec 2025",
+        summary: "An AI-powered List View that translates natural language into dynamic SOQL queries, supporting cross-object relationships and progressive loading for 10,000+ records.",
+        points: [
+          "Built a real-time query modification engine with server-side sorting, filtering, conditional formatting, voice input, and aggregate analytics.",
+          "Reduced data exploration time by letting non-technical Sales Representatives query complex Salesforce data without knowing SOQL or the data model."
+        ],
+        tags: ["Agentforce", "Apex", "Asynchronous Apex", "Lightning Web Components", "Visualforce"]
+      },
+      {
+        title: "Intelligent Interaction Assistant",
+        period: "Dec 2024 to Jul 2025",
+        points: [
+          "Built an Agentforce AI Copilot automation that boosted sales productivity by 25% and cut workflows by 40%.",
+          "Developed Lightning Components and dashboards that raised adoption by 35% and decision speed by 30%."
+        ],
+        tags: ["Salesforce Admin", "Agentforce"]
+      },
+      {
+        title: "CRM Analytics for a Dubai Manufacturing Company",
+        period: "Jan 2024 to Oct 2024",
+        points: [
+          "Created Einstein CRM Analytics dashboards that improved forecast accuracy by 35%.",
+          "Reduced data retrieval time by 40% and reached 60% analytics adoption through targeted training."
+        ],
+        tags: ["Salesforce Admin", "Salesforce CRM Analytics"]
+      },
+      {
+        title: "Todoist Integration",
+        period: "Apr 2024 to May 2024",
+        summary: "A two-way integration between Salesforce and Todoist that keeps Project, Section, and Task data in sync in real time.",
+        points: [
+          "Built scalable synchronisation logic with Apex and Asynchronous Apex to handle creates, updates, and error handling across both systems.",
+          "Implemented REST API callouts, authentication, and automation to keep data consistent and improve cross-platform task management."
+        ],
+        tags: ["Asynchronous Apex", "Apex", "REST APIs"]
+      },
+      {
+        title: "Multiple Disease Diagnosis System",
+        period: "Sep 2022 to May 2023",
+        context: "Final-year group project, B.E. Computer Engineering",
+        summary: "A machine learning system that predicts the likelihood of multiple diseases from patient medical parameters using trained models.",
+        points: [
+          "Implemented data preprocessing, feature selection, model training, and evaluation to ensure accurate predictions.",
+          "Built a user-friendly interface where people enter health data and receive real-time diagnostic results."
+        ],
+        tags: ["Machine Learning", "Python"]
+      },
+      {
+        title: "Admission Guidelines Process",
+        context: "Mumbai Educational Trust, MET League of Colleges",
+        summary: "A web application that digitises the admission workflow, showing eligibility criteria and automating guideline-based processing.",
+        points: [
+          "Built a responsive frontend with HTML, CSS, and JavaScript.",
+          "Implemented backend form handling, data validation, and database interactions with PHP.",
+          "Manages applicant information and reduces manual work."
+        ],
+        tags: ["HTML", "CSS", "JavaScript", "PHP", "Firebase"]
+      },
+      {
+        title: "Human Translator",
+        context: "Mumbai Educational Trust, MET League of Colleges",
+        summary: "A Python application that translates text between languages, with a simple interface where users type text and get the translation instantly.",
+        points: [
+          "Covers text processing, API integration, and string and data handling."
+        ],
+        tags: ["Python"]
+      },
+      {
+        title: "Security Camera",
+        context: "Mumbai Educational Trust, MET League of Colleges",
+        summary: "A Python application that monitors and captures real-time video, using motion detection to record or capture images when movement is detected.",
+        points: [
+          "Applied computer vision techniques to frame processing and improved detection accuracy.",
+          "Event-based automation for real-time video streaming."
+        ],
+        tags: ["Python", "OpenCV"]
+      }
+    ];
+
+    const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+    function escapeHtml(text) {
+      return String(text).replace(/[&<>"']/g, (c) => ({
+        "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+      })[c]);
+    }
+
+    function renderProjects() {
+      const root = document.getElementById("projects-list");
+      if (!projects.length) {
+        root.innerHTML = '<p class="projects-empty">Projects will appear here soon.</p>';
+        return;
+      }
+      root.innerHTML = projects.map((p) => `
+        <article class="project">
+          <div class="job-when">
+            ${p.period ? `<strong>${escapeHtml(p.period)}</strong>` : ""}
+            ${p.context ? escapeHtml(p.context) : ""}
+          </div>
+          <div>
+            <h3>${escapeHtml(p.title)}</h3>
+            ${p.summary ? `<p class="project-summary">${escapeHtml(p.summary)}</p>` : ""}
+            ${p.points && p.points.length
+              ? `<ul>${p.points.map((x) => `<li>${escapeHtml(x)}</li>`).join("")}</ul>`
+              : ""}
+            ${p.tags && p.tags.length
+              ? `<ul class="project-tags">${p.tags.map((t) => `<li>${escapeHtml(t)}</li>`).join("")}</ul>`
+              : ""}
+          </div>
+        </article>`).join("");
+    }
+
+    // Split the name into letters so each one can rise in turn.
+    function splitName() {
+      const h1 = document.getElementById("name");
+      const words = ["Tejal", "Pathak"];
+      let index = 0;
+      h1.setAttribute("aria-label", "Tejal Pathak");
+      h1.innerHTML = words.map((word) =>
+        `<span class="word" aria-hidden="true">${[...word].map((ch) =>
+          `<span class="ch" style="--i:${index++}">${ch}</span>`).join("")}</span>`
+      ).join("");
+    }
+
+    // Count the hero metrics up from zero.
+    function countUp() {
+      document.querySelectorAll(".metric-value").forEach((el) => {
+        const target = Number(el.dataset.target);
+        const suffix = el.dataset.suffix || "";
+        const duration = 1400;
+        const start = performance.now();
+        el.textContent = "0" + suffix;
+        const step = (now) => {
+          const t = Math.min((now - start) / duration, 1);
+          const eased = 1 - Math.pow(1 - t, 3);
+          el.textContent = Math.round(target * eased) + suffix;
+          if (t < 1) requestAnimationFrame(step);
+        };
+        requestAnimationFrame(step);
+      });
+    }
+
+    // Mark elements for scroll reveal, staggering siblings slightly.
+    function prepareReveals() {
+      const selectors = [
+        ".job", ".project", ".edu li", ".skill-groups > div",
+        ".focus-list li", ".awards", ".about .lead", ".contact h2",
+        ".contact-details"
+      ];
+      document.querySelectorAll(selectors.join(",")).forEach((el, i) => {
+        el.classList.add("reveal");
+        el.style.setProperty("--d", (i % 4) * 90 + "ms");
+      });
+      document.querySelectorAll(".sec").forEach((el) => el.classList.add("sec"));
+    }
+
+    function setupObserver() {
+      const targets = document.querySelectorAll(".reveal, .sec");
+      if (!("IntersectionObserver" in window)) {
+        targets.forEach((el) => el.classList.add("in"));
+        return;
+      }
+      const io = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("in");
+            io.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.15, rootMargin: "0px 0px -6% 0px" });
+      targets.forEach((el) => io.observe(el));
+    }
+
+    function setupScrollEffects() {
+      const topbar = document.getElementById("topbar");
+      const progress = document.getElementById("progress");
+      const onScroll = () => {
+        topbar.classList.toggle("scrolled", window.scrollY > 8);
+        const max = document.documentElement.scrollHeight - window.innerHeight;
+        const ratio = max > 0 ? window.scrollY / max : 0;
+        progress.style.transform = `scaleX(${ratio})`;
+      };
+      window.addEventListener("scroll", onScroll, { passive: true });
+      onScroll();
+    }
+
+    renderProjects();
+    setupScrollEffects();
+
+    if (!reduceMotion) {
+      document.documentElement.classList.add("js");
+      splitName();
+      countUp();
+      prepareReveals();
+      setupObserver();
+    }
+  </script>
+
+</body>
+</html>
